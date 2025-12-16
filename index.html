@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Three.js - Boilerplate</title>
+	<style>
+		html,
+		body {
+			height: 100%;
+			margin: 0
+		}
+
+		canvas {
+			display: block
+		}
+	</style>
+</head>
+
+<body>
+	<script type="importmap">
+			{
+				"imports": {
+					"three": "./js/three/three.module.js",
+					"three/addons/": "./js/jsm/",
+					"main" : "./src/index.js"
+				}
+			}
+		</script>
+	<script type="module">
+		import RAPIER from 'https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.13.0/dist/rapier.js';
+	</script>
+	<script type="module" src="./src/index.js"></script>
+</body>
+
+</html>
+
+<script type="module">
+	import { MeshBVH } from 'https://unpkg.com/three-mesh-bvh@0.5.10/build/index.module.js';
+	// expose MeshBVH globally for src scripts (no prototype patch to avoid compatibility issues)
+	window.MeshBVH = MeshBVH;
+</script>
